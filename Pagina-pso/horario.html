@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<title>Horario Semanal</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<style>
+
+.horario-grande{
+width:100%;
+padding:30px;
+}
+
+.horario-grande table{
+width:100%;
+border-collapse:collapse;
+font-size:16px;
+}
+
+.horario-grande th{
+background:#303236;
+color:white;
+padding:14px;
+font-size:18px;
+}
+
+.horario-grande td{
+border:1px solid #ccc;
+padding:14px;
+vertical-align:top;
+white-space:pre-line;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>PSO</h2>
+
+<a href="empleado.html">Mis tareas</a>
+<a href="horario.html">Ver horario semanal</a>
+<a href="#" onclick="cerrarSesion()">Cerrar sesión</a>
+
+</div>
+
+<div class="main">
+
+<h1>Programa Semanal Operaciones</h1>
+
+<div class="horario-grande">
+
+<table>
+
+<thead>
+<tr>
+<th>Hora</th>
+<th>Lunes</th>
+<th>Martes</th>
+<th>Miércoles</th>
+<th>Jueves</th>
+<th>Viernes</th>
+</tr>
+</thead>
+
+<tbody id="tablaHorario"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+    function cargarHorario(){
+
+fetch("https://docs.google.com/spreadsheets/d/1whBqzeQjw5oggDmZ4xoG8XyA__Hao6bFjYdfIBzzr9o/gviz/tq?tqx=out:json")
+.then(res => res.text())
+.then(data => {
+
+let json = JSON.parse(data.substring(47).slice(0,-2))
+let filas = json.table.rows
+
+let tabla = document.getElementById("tablaHorario")
+if(!tabla) return
+
+tabla.innerHTML=""
+
+for(let i=0;i<filas.length;i++){
+
+let fila = filas[i]
+if(!fila.c) continue
+
+let hora = fila.c[2]?.f || fila.c[2]?.v || ""
+let lunes = fila.c[3]?.f || fila.c[3]?.v || ""
+let martes = fila.c[4]?.f || fila.c[4]?.v || ""
+let miercoles = fila.c[5]?.f || fila.c[5]?.v || ""
+let jueves = fila.c[6]?.f || fila.c[6]?.v || ""
+let viernes = fila.c[7]?.f || fila.c[7]?.v || ""
+
+if(typeof hora === "string" && hora.includes(":")){
+
+let tr=document.createElement("tr")
+
+tr.innerHTML=`
+<td>${hora}</td>
+<td>${lunes}</td>
+<td>${martes}</td>
+<td>${miercoles}</td>
+<td>${jueves}</td>
+<td>${viernes}</td>
+`
+
+tabla.appendChild(tr)
+
+}
+
+}
+
+})
+}
+cargarHorario();
+</script>
+
+</body>
+</html>

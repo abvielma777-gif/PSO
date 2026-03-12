@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Sistema PSO</title>
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body class="login-body">
+
+<div class="login-box">
+
+<h2>Programa Semanal De Operaciones</h2>
+
+<!-- CAMBIA SOLO ESTAS DOS LÍNEAS -->
+<input type="email" id="usuario" placeholder="correo@empresa.com">
+<input type="password" id="clave" placeholder="Contraseña" onkeypress="if(event.key==='Enter'){login()}">
+
+<button onclick="login()">Ingresar</button>
+
+<p id="errorLogin"></p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

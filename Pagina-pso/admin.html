@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+<title>Administrador</title>
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>PSO</h2>
+
+<a href="#">Dashboard</a>
+<a href="#" onclick="cerrarSesion()">Cerrar sesión</a>
+
+</div>
+
+
+<div class="main">
+
+<h1>Panel Administrador</h1>
+
+<div class="dashboard">
+
+<div class="card card-pendiente">
+<h2 id="pendientesNum">0</h2>
+<p>Pendientes</p>
+</div>
+
+<div class="card card-proceso">
+<h2 id="procesoNum">0</h2>
+<p>En Proceso</p>
+</div>
+
+<div class="card card-completada">
+<h2 id="completadasNum">0</h2>
+<p>Completadas</p>
+</div>
+
+</div>
+
+<div class="crear-tarea">
+    <h3>Crear Nueva Tarea</h3>
+    <input type="text" id="tarea" placeholder="Descripción de la tarea">
+    <input type="time" id="hora">
+    <input type="date" id="dia">
+    <select id="asignadoA">
+        <option value="todos">Todos los empleados</option>
+        <option value="esteban@empresa.com">Esteban</option>
+        <option value="hellen@empresa.com">Hellen</option>
+        <option value="himer@empresa.com">Himer</option>
+        <option value="estrella@empresa.com">Estrella</option>
+        <option value="erika@empresa.com">Erika</option>
+        <option value="felipe@empresa.com">Felipe</option>
+        <option value="franklin@empresa.com">Franklin</option>
+        <option value="ever@empresa.com">Ever</option>
+        <option value="aymer@empresa.com">Aymer</option>
+    </select>
+    <button onclick="crearTarea()">Crear Tarea</button>
+</div>
+
+
+<h2>Crear Punto Crítico</h2>
+
+<input type="text" id="tituloAnuncio" placeholder="Título">
+
+<br><br>
+
+<textarea id="contenidoAnuncio" placeholder="Mensaje del anuncio" rows="4" style="width:300px"></textarea>
+
+<br><br>
+
+<button onclick="crearAnuncio()">Publicar</button>
+
+<h3>Comunicado Crítico a considerar</h3>
+
+<ul id="listaAnuncios"></ul>
+
+<hr>
+
+
+<h2 class="titulo-pendiente">Tareas Pendientes</h2>
+
+
+<table>
+<thead>
+<tr>
+<th>Día</th>
+<th>Hora</th>
+<th>Tarea</th>
+<th>Estado</th>
+</tr>
+</thead>
+
+<tbody id="pendientes"></tbody>
+
+</table>
+
+
+<h2 class="titulo-proceso">Tareas en Proceso</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Día</th>
+<th>Hora</th>
+<th>Tarea</th>
+<th>Estado</th>
+</tr>
+</thead>
+
+<tbody id="proceso"></tbody>
+
+</table>
+
+
+<h2 class="titulo-completada">Tareas Completadas</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Día</th>
+<th>Hora</th>
+<th>Tarea</th>
+<th>Estatus</th>
+</tr>
+</thead>
+
+<tbody id="completadas"></tbody>
+
+</table>
+
+<hr>
+
+
+<h2>Programa Semanal de Operaciones</h2>
+
+<div class="horario-container">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Hora</th>
+<th>Lunes</th>
+<th>Martes</th>
+<th>Miércoles</th>
+<th>Jueves</th>
+<th>Viernes</th>
+<th>Sábado</th>
+<th>Observación</th>
+</tr>
+
+</thead>
+
+<tbody id="tablaHorario"></tbody>
+
+</table>
+
+</div>
+
+<hr>
+
+
+<h2>Actividad de empleados</h2>
+
+<ul id="registroActividad"></ul>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
